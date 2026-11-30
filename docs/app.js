@@ -601,6 +601,7 @@ async function submitAnswer(raw, timedOut = false) {
       (raw ? "Never made it onto the reef." : "The clock beat you to it."),
   };
   results.push(outcome);
+  if (outcome.tier === "krillion") showKrillionPopup();
   setPhase("feedback");
   controls.replaceChildren();
   const currentEngine = engine;
@@ -861,3 +862,30 @@ document.addEventListener("click", (e) => {
   }
 });
 initSurface();
+
+// ---- Krillion bubble pop-ups ----
+const KRILLION_PICS = [1, 2, 3, 4, 5, 6, 7].map(
+  (n) => `assets/popups/krillion-${n}.png`,
+);
+
+function showKrillionPopup() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layer = document.createElement("div");
+  layer.className = "krillion-float-layer";
+  const pics = [...KRILLION_PICS].sort(() => Math.random() - 0.5);
+  pics.forEach((src, i) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.className = "krillion-float";
+    const size = Math.random() < 0.7 ? 96 : 144; // multiples of 48 stay crisp
+    img.style.width = img.style.height = `${size}px`;
+    img.style.left = `${(i / pics.length) * 85 + Math.random() * 8}%`;
+    img.style.animationDelay = `${(Math.random() * 1.2).toFixed(2)}s`;
+    img.style.animationDuration = `${(3 + Math.random() * 1.5).toFixed(2)}s`;
+    img.style.setProperty("--drift", `${Math.round((Math.random() - 0.5) * 120)}px`);
+    layer.appendChild(img);
+  });
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 6000);
+}
