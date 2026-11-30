@@ -811,7 +811,7 @@ export function createDescentEngine(e, n = {}) {
   {
     let t = e.querySelector(".ds-title");
     if (
-      ("KRILLION".split("").forEach((e, r) => {
+      ("LARPILLION".split("").forEach((e, r) => {
         let l = document.createElement("span");
         ((l.textContent = e),
           (l.style.animationDelay = 0.18 * r + "s"),
