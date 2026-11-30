@@ -165,7 +165,7 @@ const sample = {
     },
 
     {
-      prompt: "Name a job that will be replaced by AI before GTA 6 comes out.",
+      prompt: "Name a job that will be replaced by AI before GTA 6 comes out on PC.",
       answers: [
         { text: "Programmer", tier: "plankton" },
         { text: "Artist", tier: "plankton" },
@@ -199,6 +199,7 @@ const sample = {
         { text: "Pallet pattern designer", tier: "krillion" },
         { text: "Subtitle spotter", tier: "krillion" },
         { text: "Clipping path artist", tier: "krillion" },
+        { text: "gta 6 is already out on PC", tier: "krillion" },
       ],
     },
 
